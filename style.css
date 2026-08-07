@@ -1,0 +1,26 @@
+/* Minimalist Custom Overrides for Claude Light Theme */
+body {
+  background-color: #FAFAFA;
+  color: #0F172A;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Smooth Focus Rings */
+textarea:focus, input:focus, button:focus {
+  outline: none;
+}
