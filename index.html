@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUANT-FLOW AI | Multidimensional Quant Agent</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TradingView Lightweight Charts JS CDN -->
+  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#FAFAFA] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER NAVBAR -->
+  <header class="border-b border-[#E5E7EB] bg-white px-6 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 bg-[#0F172A] text-white rounded-lg flex items-center justify-center font-bold text-lg">
+        Q
+      </div>
+      <div>
+        <h1 class="font-semibold text-lg tracking-tight">QUANT-FLOW AI</h1>
+        <p class="text-xs text-gray-500">Multidimensional Macro-SMC Agent</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-3">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+        Zero-API Engine Active
+      </span>
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+
+    <!-- INPUT NODE PANEL -->
+    <section class="bg-white border border-[#E5E7EB] rounded-xl p-5 shadow-sm space-y-4">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <label for="command-input" class="text-xs font-semibold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+          <i data-lucide="terminal" class="w-4 h-4 text-gray-700"></i> Command Node
+        </label>
+        <span class="text-xs text-gray-400">Type any asset pair (e.g., XAUUSD, EURUSD, BTCUSD)</span>
+      </div>
+
+      <div class="relative">
+        <textarea id="command-input" rows="3" 
+          class="w-full p-4 text-sm bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F172A] focus:border-transparent resize-none font-mono text-[#0F172A]"
+          placeholder="Analyze XAUUSD 15m chart, check Forex Factory for CPI news, identify active OB + FVG, and generate a 1:2 scalp entry."></textarea>
+      </div>
+
+      <div class="flex justify-between items-center pt-2">
+        <div class="flex items-center space-x-2">
+          <button type="button" onclick="document.getElementById('file-upload').click()" class="inline-flex items-center space-x-1.5 px-3 py-1.5 border border-[#E5E7EB] rounded-md text-xs font-medium text-gray-600 hover:bg-gray-50">
+            <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+            <span>Attach Chart/File</span>
+          </button>
+          <input type="file" id="file-upload" class="hidden" accept="image/*,.csv">
+        </div>
+
+        <button id="submit-btn" class="inline-flex items-center space-x-2 px-5 py-2 bg-[#0F172A] hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors shadow-sm">
+          <span>RUN ANALYSIS</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- OUTPUT RESULTS STREAM -->
+    <section id="output-stream" class="bg-white border border-[#E5E7EB] rounded-xl p-6 shadow-sm space-y-6">
+      
+      <!-- STATUS & BIAS HEADER -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 border-b border-[#E5E7EB]">
+        <div class="p-4 bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg flex items-center space-x-3">
+          <div id="bias-icon-container" class="p-2.5 bg-emerald-100 text-emerald-800 rounded-md">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-gray-500 font-medium uppercase tracking-wider">HTF 15-Min Market Bias</span>
+            <p id="htf-bias" class="text-base font-semibold text-emerald-600">BULLISH DISPLACEMENT (+85% Confluence)</p>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg flex items-center space-x-3">
+          <div class="p-2.5 bg-blue-100 text-blue-800 rounded-md">
+            <i data-lucide="newspaper" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-gray-500 font-medium uppercase tracking-wider">Forex Factory / Economic News</span>
+            <p id="news-status" class="text-base font-semibold text-gray-800">Checking Live Economic Feeds...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY PRICE MATRIX TABLE -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4 text-gray-700"></i> Institutional Key Price Mapping
+        </h3>
+        <div class="overflow-x-auto border border-[#E5E7EB] rounded-lg">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#FAFAFA] border-b border-[#E5E7EB] text-xs uppercase text-gray-500 font-medium">
+              <tr>
+                <th class="px-4 py-3">Price Level</th>
+                <th class="px-4 py-3">Institutional Significance</th>
+                <th class="px-4 py-3">Actionable Zone</th>
+              </tr>
+            </thead>
+            <tbody id="price-matrix-body" class="divide-y divide-[#E5E7EB] font-mono text-xs">
+              <!-- Dynamically Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TRADINGVIEW CHART CONTAINER -->
+      <div>
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+            <i data-lucide="candlestick-chart" class="w-4 h-4 text-gray-700"></i> Interactive 15m Chart Overlay
+          </h3>
+          <span id="chart-pair-label" class="text-xs font-mono text-gray-500">XAUUSD | 15m Timeframe</span>
+        </div>
+        <div id="tv-chart" class="w-full h-80 border border-[#E5E7EB] rounded-lg bg-[#FAFAFA]"></div>
+      </div>
+
+      <!-- FINAL VERDICT & EXECUTION BOX -->
+      <div class="p-4 bg-[#0F172A] text-white rounded-lg flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+          <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-md">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">Ultimate Execution Verdict</span>
+            <p id="verdict-text" class="text-sm font-mono font-bold tracking-wide text-emerald-400">
+              CALCULATING QUANT VERDICT...
+            </p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          <span>Max Hold Time: <strong class="text-white">≤ 15 Mins</strong></span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
