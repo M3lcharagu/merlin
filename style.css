@@ -1,10 +1,9 @@
-/* Minimalist Custom Overrides for Claude Light Theme */
+/* Minimalist Off-White UI for Claude-Style Interface */
 body {
   background-color: #FAFAFA;
   color: #0F172A;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -20,7 +19,6 @@ body {
   background: #CBD5E1;
 }
 
-/* Smooth Focus Rings */
 textarea:focus, input:focus, button:focus {
   outline: none;
 }
